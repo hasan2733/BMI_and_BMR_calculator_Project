@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">BMI and BMR calculator Project</string>
+    <string name="app_name">BMI &amp; BMR Calculator</string>
+    <string name="diet_chart_description">Diet distribution pie chart</string>
+    <string name="health_disclaimer">BMI and BMR are general estimates, not medical advice.</string>
 </resources>

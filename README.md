@@ -1,15 +1,15 @@
 # 📱 BMI & BMR Calculator  
-### 🤖 Android Application | ☕ Java | 🔥 Firebase | 🌐 Full-Stack Project
+### Android Application | Java | Firebase
 
 
-A full-stack Android health tracking application developed using **Java in Android Studio**.  
+An Android health tracking application developed using **Java in Android Studio**.  
 This app helps users calculate **Body Mass Index (BMI)** and **Basal Metabolic Rate (BMR)**, track health history, and follow personalized diet plans with **real-time Firebase cloud synchronization**.
 
 ---
 
 ## ✨ Highlights
 
-- Accurate BMI & BMR calculation  
+- BMI & BMR calculation with unit tests  
 - Ideal weight goal suggestion  
 - Smart age-based input validation  
 - Firebase Authentication & Database  
@@ -20,15 +20,15 @@ This app helps users calculate **Body Mass Index (BMI)** and **Basal Metabolic R
 
 ## 🧠 About the Project
 
-The **BMI & BMR Health Tracker** is designed to raise health awareness using scientifically accepted formulas.
+The **BMI & BMR Health Tracker** helps users understand common BMI/BMR estimates and track them over time.
 
 Instead of only showing numbers, the app:
 - Explains health status clearly
 - Suggests ideal weight goals
 - Visualizes diet distribution
-- Stores data securely for future tracking
+- Stores history in Firebase for future tracking
 
-This project follows proper **software engineering practices** and **MVC architecture**.
+Calculation logic is kept in a pure, unit-tested `HealthCalculator` class, separate from the Android UI.
 
 ---
 
@@ -50,7 +50,7 @@ This project follows proper **software engineering practices** and **MVC archite
 
 ### 🔹 User Experience
 - Metric & Imperial unit support
-- Clean Material UI
+- Material UI with light/dark themes and accessible touch targets  
 - Dynamic diet chart using Canvas
 - History tracking with delete option
 
@@ -69,7 +69,7 @@ This project follows proper **software engineering practices** and **MVC archite
 ## 🛡️ Admin Module
 
 - Admin access
-- Admin credentials are not published here; do not share them publicly
+- ⚠️ The in-app admin key is a **demo-only client-side check**, not real security: anyone with the app can read it, so treat it as public. For production, use Firebase custom claims plus Realtime Database rules, and rotate any key that was ever published.
 - View all registered users
 - Monitor health trends and records
 
@@ -85,13 +85,14 @@ This project follows proper **software engineering practices** and **MVC archite
 | Charts | Canvas (Custom Pie Chart) |
 | Backend | Firebase Realtime Database |
 | Auth | Firebase Authentication |
-| Architecture | MVC |
+| Architecture | Activity-based UI + pure calculation logic |
 
 ---
 
 ## 🏗️ Architecture Overview
 
-The project follows **MVC (Model-View-Controller)** pattern:
+The project uses an activity-based Android UI with calculation logic kept
+separate so it can be unit-tested:
 
 - **Model**
   - `User.java`
@@ -99,10 +100,9 @@ The project follows **MVC (Model-View-Controller)** pattern:
 - **View**
   - XML Layouts
   - `PieChartView.java`
-- **Controller**
-  - `MainActivity.java`
+- **Activities / logic**
+  - `LoginActivity`, `RegisterActivity`, `MainActivity`, `DietChartActivity`, admin activities
   - `HealthCalculator.java` (pure BMI/BMR logic, unit-tested)
-  - Logic handlers
 
 ---
 
@@ -115,9 +115,11 @@ git clone https://github.com/hasan2733/BMI_and_BMR_calculator_Project.git
 cd BMI_and_BMR_calculator_Project
 ```
 
-Open the project in Android Studio, let Gradle sync, then run the `app`
-configuration on an emulator or device. To run the host-side unit tests
-and build a debug APK from a terminal:
+Requirements: Android Studio with JDK 17 (bundled with recent Android
+Studio versions) and an emulator or device running Android 7.0 (API 24) or
+newer. Open the project in Android Studio, let Gradle sync, then run the
+`app` configuration. To run the host-side unit tests and build a debug APK
+from a terminal:
 
 ```bash
 ./gradlew testDebugUnitTest assembleDebug
@@ -128,7 +130,7 @@ and build a debug APK from a terminal:
 ### 🔧 Firebase Setup
 - Create a Firebase project
 - Add Android app with package name: `bd.edu.seu`
-- Place `google-services.json` inside the `app/` folder
+- Place **your own** `google-services.json` inside the `app/` folder (the committed file points at the original author's Firebase project; replace it with yours before using your own backend)
 - Enable **Email/Password Authentication**
 - Enable **Firebase Realtime Database**
 
@@ -140,11 +142,20 @@ and build a debug APK from a terminal:
 - App validates inputs automatically
 - Tap **Calculate**
 - View **BMI, BMR & Ideal Weight Goal**
-- Open **Diet Plan** to see nutrition breakdown
+- Open **Diet Plan** to see the nutrition breakdown. Estimated daily needs are shown as **BMR × 1.2** (a light-activity estimate, not a personal prescription)
 
 ---
 
-### 📸 Screenshots
+### 🖼️ UI Previews (current design)
+
+> These are previews rendered from the app layouts to show the current
+> design — not device screenshots. Sample values are illustrative.
+
+| Login | Dashboard | Diet Plan |
+|---|---|---|
+| <img width="240" alt="Login UI preview" src="docs/images/ui-preview-login.svg" /> | <img width="240" alt="Dashboard UI preview" src="docs/images/ui-preview-dashboard.svg" /> | <img width="240" alt="Diet plan UI preview" src="docs/images/ui-preview-diet-plan.svg" /> |
+
+### 📸 Original Screenshots
 **Login Screen** 
 
 <img width="373" height="811" alt="Screenshot 2025-12-22 205319" src="https://github.com/user-attachments/assets/0be3a4e4-f25e-45a1-bcea-0585779bf49a" />

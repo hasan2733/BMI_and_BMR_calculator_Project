@@ -31,7 +31,7 @@ public class PieChartView extends View {
 
         textPaint = new Paint();
         textPaint.setColor(Color.WHITE);
-        textPaint.setTextSize(32f);
+        textPaint.setTextSize(14f * context.getResources().getDisplayMetrics().scaledDensity);
         textPaint.setFakeBoldText(true);
         textPaint.setTextAlign(Paint.Align.CENTER);
 
@@ -39,7 +39,7 @@ public class PieChartView extends View {
     }
 
     public void setDietPlan(String status) {
-        if (status == null) status = "Normal";
+        if (status == null) status = "Healthy Weight";
 
         switch (status) {
             case "Underweight":
@@ -51,10 +51,13 @@ public class PieChartView extends View {
             case "Obese":
                 data = new float[]{15, 40, 15, 30};
                 break;
-            default: // Normal
+            default: // Healthy Weight
                 data = new float[]{40, 25, 20, 15};
                 break;
         }
+        setContentDescription("Diet distribution: carbs " + (int) data[0]
+                + " percent, protein " + (int) data[1] + " percent, fats "
+                + (int) data[2] + " percent, vegetables " + (int) data[3] + " percent");
         invalidate(); // Redraw
     }
 

@@ -2,8 +2,28 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="colorUnderweight">#26A69A</color>
-    <color name="colorNormal">#8BC34A</color>
-    <color name="colorOverweight">#FFA726</color>
-    <color name="colorObese">#F44336</color>
+    <!-- Semantic colors: night variants live in values-night/colors.xml -->
+    <color name="screen_background">#E3F2FD</color>
+    <color name="app_background">#F5F5F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#555555</color>
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="primary_light">#42A5F5</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="success">#2E7D32</color>
+    <color name="danger">#C62828</color>
+    <color name="neutral">#546E7A</color>
+    <color name="warning">#FFA000</color>
+    <color name="warning_light">#FFC107</color>
+    <color name="on_warning">#000000</color>
+    <color name="divider">#EEEEEE</color>
+    <color name="admin_field">#FFCDD2</color>
+    <color name="gender_text">#00695C</color>
+    <!-- BMI category colors (white text stays readable on all of them) -->
+    <color name="colorUnderweight">#00695C</color>
+    <color name="colorNormal">#2E7D32</color>
+    <color name="colorOverweight">#E65100</color>
+    <color name="colorObese">#B71C1C</color>
 </resources>

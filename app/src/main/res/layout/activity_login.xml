@@ -1,20 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/screen_background">
+
+    <LinearLayout 
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="#E3F2FD"
     android:gravity="center"
     android:padding="30dp">
 
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="BMI and BMR App Login" android:textSize="30sp" android:textStyle="bold" android:layout_marginBottom="30dp" android:textColor="#0D47A1"/>
+        android:text="BMI &amp; BMR Calculator" android:textSize="30sp" android:textStyle="bold" android:layout_marginBottom="8dp" android:textColor="@color/primary_dark"/>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Login to continue" android:textSize="16sp" android:textColor="@color/text_secondary" android:layout_marginBottom="30dp"/>
 
     <EditText android:id="@+id/loginEmail" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:hint="Email" android:inputType="textEmailAddress" android:background="#FFF" android:padding="15dp" android:layout_marginBottom="10dp"/>
+        android:layout_height="wrap_content" android:hint="Email" android:autofillHints="emailAddress" android:imeOptions="actionNext" android:inputType="textEmailAddress" android:background="@color/surface" android:padding="15dp" android:layout_marginBottom="10dp" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:minHeight="52dp"/>
 
     <EditText android:id="@+id/loginPass" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:hint="Password" android:inputType="textPassword" android:background="#FFF" android:padding="15dp" android:layout_marginBottom="10dp"/>
+        android:layout_height="wrap_content" android:hint="Password" android:autofillHints="password" android:imeOptions="actionDone" android:inputType="textPassword" android:background="@color/surface" android:padding="15dp" android:layout_marginBottom="10dp" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:minHeight="52dp"/>
 
     <!-- Forgot Password Link -->
     <TextView
@@ -22,12 +30,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Forgot Password?"
-        android:textColor="#1565C0"
+        android:textColor="@color/primary"
         android:textStyle="bold"
-        android:padding="10dp"
+        android:padding="10dp" android:minHeight="48dp" android:focusable="true" android:clickable="true"
         android:layout_gravity="end"
         android:layout_marginBottom="10dp"/>
 
-    <Button android:id="@+id/btnLogin" android:layout_width="match_parent" android:layout_height="60dp" android:text="LOGIN" android:backgroundTint="#1565C0"/>
-    <Button android:id="@+id/btnGoToRegister" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Create Account" android:backgroundTint="#42A5F5" android:layout_marginTop="10dp"/>
+    <Button android:id="@+id/btnLogin" android:layout_width="match_parent" android:layout_height="60dp" android:text="Login" android:backgroundTint="@color/primary" android:minHeight="52dp"/>
+    <Button android:id="@+id/btnGoToRegister" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Create Account" android:backgroundTint="@color/primary_light" android:layout_marginTop="10dp" android:minHeight="52dp"/>
 </LinearLayout>
+</ScrollView>

@@ -1,8 +1,8 @@
 package bd.edu.seu;
 
-
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -21,76 +21,96 @@ import bd.edu.seu.models.User;
 
 public class LoginActivity extends AppCompatActivity {
 
-    FirebaseAuth mAuth = FirebaseAuth.getInstance();
-    FirebaseDatabase mDatabase = FirebaseDatabase.getInstance();
+    private FirebaseAuth mAuth;
+    private FirebaseDatabase mDatabase;
+    private Button btnLogin;
+
     @Override
-    protected void onCreate(Bundle saveInstanceState)
-    {
-        super.onCreate(saveInstanceState);
-
-
-
-        if(mAuth.getCurrentUser()!=null)
-        {
-            checkRole(mAuth.getUid());
-            return;
-        }
-
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-
+        mAuth = FirebaseAuth.getInstance();
+        mDatabase = FirebaseDatabase.getInstance();
 
         EditText etEmail = findViewById(R.id.loginEmail);
         EditText etPass = findViewById(R.id.loginPass);
-        Button btnLogin = findViewById(R.id.btnLogin);
+        btnLogin = findViewById(R.id.btnLogin);
         TextView tvForgotPassword = findViewById(R.id.tvForgotPassword);
         Button btnGoToRegister = findViewById(R.id.btnGoToRegister);
 
-        tvForgotPassword.setOnClickListener(v->{
-            startActivity(new Intent(this, ForgotPasswordActivity.class));
-        });
+        tvForgotPassword.setOnClickListener(v ->
+                startActivity(new Intent(this, ForgotPasswordActivity.class)));
+        btnGoToRegister.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class)));
 
-
-        btnGoToRegister.setOnClickListener(v->startActivity(new Intent(this,RegisterActivity.class)));
-        btnLogin.setOnClickListener(v->{
+        btnLogin.setOnClickListener(v -> {
             String email = etEmail.getText().toString().trim();
-            String pass = etPass.getText().toString().trim();
-            if(email.isEmpty() || pass.isEmpty())
-            {
-                Toast.makeText(LoginActivity.this,"Please fill all the fields",Toast.LENGTH_SHORT).show();
+            String pass = etPass.getText().toString();
+            if (email.isEmpty()) {
+                etEmail.setError("Email is required");
+                etEmail.requestFocus();
                 return;
             }
-            mAuth.signInWithEmailAndPassword(email,pass).addOnSuccessListener(res -> {
-                checkRole(mAuth.getUid());
-            }).addOnFailureListener(e-> Toast.makeText(LoginActivity.this,"Login Error: " + e.getMessage(),Toast.LENGTH_SHORT).show());
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                etEmail.setError("Enter a valid email address");
+                etEmail.requestFocus();
+                return;
+            }
+            if (pass.isEmpty()) {
+                etPass.setError("Password is required");
+                etPass.requestFocus();
+                return;
+            }
+            btnLogin.setEnabled(false);
+            mAuth.signInWithEmailAndPassword(email, pass)
+                    .addOnSuccessListener(res -> checkRole(mAuth.getUid()))
+                    .addOnFailureListener(e -> {
+                        btnLogin.setEnabled(true);
+                        Toast.makeText(LoginActivity.this,
+                                "Login failed. Check your email and password.",
+                                Toast.LENGTH_SHORT).show();
+                    });
         });
 
+        if (mAuth.getCurrentUser() != null) {
+            btnLogin.setEnabled(false);
+            checkRole(mAuth.getUid());
+        }
     }
 
-    private void checkRole(String uId)
-    {
-        mDatabase.getReference("users").child(uId).addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                User user = snapshot.getValue(User.class);
-                if(user!=null)
-                {
-                    if (user.getRole().equalsIgnoreCase("admin")) {
-                        startActivity(new Intent(LoginActivity.this, AdminActivity.class));
-                    } else {
-                        startActivity(new Intent(LoginActivity.this, MainActivity.class));
+    private void checkRole(String uid) {
+        if (uid == null) {
+            btnLogin.setEnabled(true);
+            return;
+        }
+        mDatabase.getReference("users").child(uid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        User user = snapshot.getValue(User.class);
+                        if (user == null) {
+                            btnLogin.setEnabled(true);
+                            Toast.makeText(LoginActivity.this,
+                                    "User profile not found. Please register again.",
+                                    Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        Intent intent = new Intent(LoginActivity.this,
+                                "admin".equalsIgnoreCase(user.getRole())
+                                        ? AdminActivity.class : MainActivity.class);
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                                | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
                     }
-                }
-                else
-                {
-                    Toast.makeText(LoginActivity.this,"User not found",Toast.LENGTH_SHORT).show();
-                }
-            }
 
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(LoginActivity.this,"DB Error: " + error.getMessage(),Toast.LENGTH_SHORT).show();
-            }
-        });
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        btnLogin.setEnabled(true);
+                        Toast.makeText(LoginActivity.this,
+                                "Could not load your profile. Try again.",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
-
 }

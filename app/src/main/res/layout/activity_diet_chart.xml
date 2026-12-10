@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#F5F5F5">
+    android:background="@color/app_background">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,7 +20,7 @@
             android:text="Diet Plan"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:textColor="#000000"
+            android:textColor="@color/text_primary"
             android:layout_marginTop="10dp"/>
 
         <TextView
@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:text="Daily Needs: --"
             android:textSize="18sp"
-            android:textColor="#1565C0"
+            android:textColor="@color/primary_dark"
             android:layout_marginBottom="20dp"/>
 
         <!-- Custom Chart -->
@@ -38,6 +38,25 @@
             android:layout_width="280dp"
             android:layout_height="280dp"
             android:background="#00000000"
+            android:contentDescription="@string/diet_chart_description"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvChartLegend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Daily needs are estimated as BMR × 1.2. General guidance only, not medical advice."
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
             android:layout_marginBottom="20dp"/>
 
         <androidx.cardview.widget.CardView
@@ -46,7 +65,7 @@
             app:cardCornerRadius="12dp"
             app:cardElevation="4dp"
             app:cardUseCompatPadding="true"
-            app:cardBackgroundColor="#FFFFFF">
+            app:cardBackgroundColor="@color/surface">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -61,21 +80,21 @@
                     android:textStyle="bold"
                     android:textSize="18sp"
                     android:layout_marginBottom="10dp"
-                    android:textColor="#333333"/>
+                    android:textColor="@color/text_primary"/>
 
                 <TextView
                     android:id="@+id/tvBreakdown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Loading..."
-                    android:textColor="#555555"
+                    android:textColor="@color/text_secondary"
                     android:textSize="15sp"
                     android:lineSpacingExtra="4dp"/>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#EEEEEE"
+                    android:background="@color/divider"
                     android:layout_marginVertical="15dp"/>
 
                 <TextView
@@ -85,14 +104,14 @@
                     android:textStyle="bold"
                     android:textSize="18sp"
                     android:layout_marginBottom="10dp"
-                    android:textColor="#2E7D32"/>
+                    android:textColor="@color/success"/>
 
                 <TextView
                     android:id="@+id/tvHealthTip"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Loading tips..."
-                    android:textColor="#555555"
+                    android:textColor="@color/text_secondary"
                     android:textSize="15sp"
                     android:lineSpacingExtra="4dp"/>
 
@@ -102,18 +121,18 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="View Full History"
-                    android:backgroundTint="#546E7A"
-                    android:textColor="#FFFFFF"
-                    android:layout_marginTop="25dp"/>
+                    android:backgroundTint="@color/neutral"
+                    android:textColor="@color/on_primary"
+                    android:layout_marginTop="25dp" android:minHeight="52dp"/>
 
                 <Button
                     android:id="@+id/btnGoBack"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Go Back"
-                    android:backgroundTint="#C62828"
-                    android:textColor="#FFFFFF"
-                    android:layout_marginTop="10dp"/>
+                    android:backgroundTint="@color/danger"
+                    android:textColor="@color/on_primary"
+                    android:layout_marginTop="10dp" android:minHeight="52dp"/>
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>

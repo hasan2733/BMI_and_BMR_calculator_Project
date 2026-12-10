@@ -41,7 +41,7 @@ The **upstream** remote points to the original repository and allows you to stay
 Add the upstream repository (replace `OriginalProjectOwner` with the actual owner name):
 
 ```bash
-git remote add upstream https://github.com/OriginalProjectOwner/BMI_and_BMR_calculator_Project.git
+git remote add upstream https://github.com/hasan2733/BMI_and_BMR_calculator_Project.git
 ```
 
 Verify your remotes:
@@ -69,20 +69,20 @@ Before starting, always sync your local repository with the latest changes:
 
 ```bash
 # Switch to main branch
-git checkout main
+git checkout master
 
 # Fetch updates from upstream
 git fetch upstream
 
 # Merge upstream changes into local main
-git merge upstream/main
+git merge upstream/master
 ```
 
 ---
 
 ### 2.2 Create a New Feature Branch
 
-⚠️ **Never work directly on the `main` branch.**
+⚠️ **Never work directly on the `master` branch.**
 Create a descriptive branch for your task:
 
 ```bash
@@ -103,7 +103,8 @@ Branch naming examples:
 * Write clean, readable code
 * Follow existing coding style
 * Ensure the app builds and runs correctly in **Android Studio**
-* Test your changes thoroughly
+* Run `./gradlew testDebugUnitTest assembleDebug` and test your changes in the app
+* Never commit secrets, passwords, or admin keys; the in-app admin key is demo-only and must not be treated as security
 
 ---
 
@@ -143,7 +144,7 @@ git push origin feature/bmr-unit-tests
 2. Click **Compare & pull request**
 3. Verify details:
 
-   * **Base Repository:** OriginalProjectOwner/BMI_and_BMR_calculator_Project
+   * **Base Repository:** hasan2733/BMI_and_BMR_calculator_Project (base branch: `master`)
    * **Head Repository:** YourUsername/BMI_and_BMR_calculator_Project
 4. Write a clear title and description:
 
@@ -156,7 +157,7 @@ git push origin feature/bmr-unit-tests
 ## ✅ 4. Review and Merge
 
 * The project maintainer will review your PR
-* If approved, it will be merged into the `main` branch
+* If approved, it will be merged into the `master` branch
 * If changes are requested:
 
   * Update your code

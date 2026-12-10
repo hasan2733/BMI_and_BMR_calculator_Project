@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="760" viewBox="0 0 360 760">
+<rect width="360" height="760" rx="36" fill="#F5F5F5"/>
+<rect x="140" y="14" width="80" height="8" rx="4" fill="#000" opacity="0.18"/>
+
+<rect width="360" height="92" fill="#1565C0"/>
+<text x="24" y="58" font-family="sans-serif" font-size="22" font-weight="bold" fill="#fff">Welcome</text>
+<rect x="20" y="112" width="320" height="252" rx="14" fill="#fff"/>
+<rect x="36" y="132" width="288" height="56" rx="10" fill="#fff"/><text x="52" y="167" font-family="sans-serif" font-size="16" fill="#777">Age (years)</text>
+<text x="36" y="232" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">Weight Unit:   ● kg   ○ lb</text>
+<rect x="36" y="248" width="288" height="56" rx="10" fill="#fff"/><text x="52" y="283" font-family="sans-serif" font-size="16" fill="#777">Weight (kg)</text>
+<text x="36" y="338" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">Height Unit:   ● cm   ○ Ft/In</text>
+<rect x="36" y="380" width="288" height="56" rx="12" fill="#1565C0"/><text x="180" y="416" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#fff">Calculate</text>
+<rect x="20" y="452" width="320" height="178" rx="14" fill="#2E7D32"/>
+<text x="40" y="492" font-family="sans-serif" font-size="19" font-weight="bold" fill="#fff">BMI: 22.86</text>
+<text x="40" y="526" font-family="sans-serif" font-size="18" fill="#fff">BMR: 1702 kcal/day</text>
+<text x="40" y="560" font-family="sans-serif" font-size="18" fill="#fff">Status: Healthy Weight</text>
+<text x="40" y="592" font-family="sans-serif" font-size="15" font-style="italic" fill="#fff">Ideal weight: 56.7 - 76.3 kg</text>
+<rect x="52" y="652" width="120" height="48" rx="10" fill="#546E7A"/><text x="112" y="682" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#fff">My History</text>
+<rect x="188" y="652" width="120" height="48" rx="10" fill="#C62828"/><text x="248" y="682" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#fff">Logout</text>
+
+<text x="180" y="738" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555">UI preview rendered from layouts — not a device screenshot</text>
+</svg>

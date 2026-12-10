@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
-    <TextView android:id="@+id/tvReportTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="User Report" android:textSize="22sp" android:textStyle="bold" android:layout_marginBottom="20dp" android:textColor="#000"/>
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="@color/app_background">
+    <TextView android:id="@+id/tvReportTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="User Report" android:textSize="22sp" android:textStyle="bold" android:layout_marginBottom="20dp" android:textColor="@color/text_primary"/>
+    <TextView android:id="@+id/tvEmptyReport" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="No calculations recorded yet." android:textColor="@color/text_secondary" android:visibility="gone"/>
     <ListView android:id="@+id/lvReportList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
     <Button
         android:id="@+id/btnGoBack"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Go Back"
-        android:backgroundTint="#C62828"
-        android:textColor="#FFFFFF"
-        android:layout_marginTop="10dp"/>
+        android:backgroundTint="@color/danger"
+        android:textColor="@color/on_primary"
+        android:layout_marginTop="10dp" android:minHeight="52dp"/>
 </LinearLayout>

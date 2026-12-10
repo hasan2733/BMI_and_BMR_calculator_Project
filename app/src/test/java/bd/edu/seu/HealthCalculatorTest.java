@@ -50,5 +50,13 @@ public class HealthCalculatorTest {
         assertThrows(IllegalArgumentException.class, () -> HealthCalculator.bmi(70, Double.NaN));
         assertThrows(IllegalArgumentException.class,
                 () -> HealthCalculator.bmr("Male", 70, 175, -1));
+        assertThrows(IllegalArgumentException.class,
+                () -> HealthCalculator.bmr("Unknown", 70, 175, 30));
+        assertThrows(IllegalArgumentException.class,
+                () -> HealthCalculator.category(Double.NaN));
+        assertThrows(IllegalArgumentException.class,
+                () -> HealthCalculator.poundsToKilograms(0));
+        assertThrows(IllegalArgumentException.class,
+                () -> HealthCalculator.feetInchesToMeters(5, 12));
     }
 }

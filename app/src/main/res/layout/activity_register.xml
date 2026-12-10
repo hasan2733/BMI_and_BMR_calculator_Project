@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/screen_background">
+
+    <LinearLayout 
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="20dp"
-    android:background="#E3F2FD">
+    android:padding="20dp">
 
     <TextView
         android:layout_width="match_parent"
@@ -14,36 +19,38 @@
         android:textStyle="bold"
         android:gravity="center"
         android:layout_marginBottom="20dp"
-        android:textColor="#0D47A1"/>
+        android:textColor="@color/primary_dark"/>
 
     <EditText
         android:id="@+id/regName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Full Name"
-        android:background="#FFF"
+        android:hint="Full Name" android:inputType="textPersonName|textCapWords" android:autofillHints="name" android:imeOptions="actionNext"
+        android:background="@color/surface"
         android:padding="15dp"
-        android:layout_marginBottom="10dp"/>
+        android:layout_marginBottom="10dp" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:minHeight="52dp"/>
 
     <EditText
         android:id="@+id/regEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Email"
+        android:hint="Email" android:autofillHints="emailAddress" android:imeOptions="actionNext"
         android:inputType="textEmailAddress"
-        android:background="#FFF"
+        android:background="@color/surface"
         android:padding="15dp"
-        android:layout_marginBottom="10dp"/>
+        android:layout_marginBottom="10dp" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:minHeight="52dp"/>
 
     <EditText
         android:id="@+id/regPass"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Password"
+        android:hint="Password (at least 6 characters)" android:autofillHints="newPassword" android:imeOptions="actionNext"
         android:inputType="textPassword"
-        android:background="#FFF"
+        android:background="@color/surface"
         android:padding="15dp"
-        android:layout_marginBottom="10dp"/>
+        android:layout_marginBottom="10dp" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:minHeight="52dp"/>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Gender" android:textStyle="bold" android:textColor="@color/text_primary" android:layout_marginBottom="4dp"/>
 
     <RadioGroup
         android:id="@+id/regGenderGroup"
@@ -77,18 +84,18 @@
         android:id="@+id/etAdminKey"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Admin Secret Key"
+        android:hint="Admin Secret Key" android:inputType="textPassword" android:importantForAutofill="no" android:imeOptions="actionDone"
         android:visibility="gone"
-        android:background="#FFCDD2"
+        android:background="@color/admin_field"
         android:padding="15dp"
-        android:layout_marginBottom="15dp"/>
+        android:layout_marginBottom="15dp" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:minHeight="52dp"/>
 
     <Button
         android:id="@+id/btnRegister"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="SIGN UP"
-        android:backgroundTint="#2E7D32"/>
+        android:text="Sign Up"
+        android:backgroundTint="@color/success" android:minHeight="52dp"/>
 
     <TextView
         android:id="@+id/tvGoToLogin"
@@ -97,5 +104,6 @@
         android:text="Back to Login"
         android:gravity="center"
         android:padding="20dp"
-        android:textColor="#1565C0"/>
+        android:textColor="@color/primary_dark" android:minHeight="48dp" android:focusable="true" android:clickable="true"/>
 </LinearLayout>
+</ScrollView>

@@ -4,11 +4,9 @@ import java.util.Locale;
 
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
@@ -18,6 +16,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
@@ -40,7 +39,9 @@ public class MainActivity extends AppCompatActivity {
     private double lastBmr = 0.0;
     private RadioGroup rgWeightUnit,rgHeightUnit;
     private EditText etAge,etWeight,etCm,etFt,etIn;
-    private TextView tvBmi,tvBmr,tvStatus,tvWelcome;
+    private TextView tvBmi,tvBmr,tvStatus,tvWelcome,tvIdealWeight;
+    private CardView resultCard;
+    private boolean profileLoaded = false;
     private LinearLayout layCm,layFt;
     Button btnCalculate,btnHistory,btnLogout,btnDietChart,btnViewTips;
 
@@ -51,11 +52,20 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         mAuth = FirebaseAuth.getInstance();
         mDatabase = FirebaseDatabase.getInstance();
+        if (mAuth.getCurrentUser() == null) {
+            Intent login = new Intent(this, LoginActivity.class);
+            login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(login);
+            finish();
+            return;
+        }
 
         tvWelcome = findViewById(R.id.tvWelcome);
         tvBmi = findViewById(R.id.tvResultBmi);
         tvBmr = findViewById(R.id.tvResultBmr);
         tvStatus = findViewById(R.id.tvResultSuggestion);
+        tvIdealWeight = findViewById(R.id.tvIdealWeight);
+        resultCard = findViewById(R.id.resultCard);
 
         layCm = findViewById(R.id.layoutHeightCm);
         layFt = findViewById(R.id.layoutHeightFt);
@@ -74,6 +84,7 @@ public class MainActivity extends AppCompatActivity {
         btnLogout = findViewById(R.id.btnLogout);
         btnDietChart = findViewById(R.id.btnDietChart);
         btnViewTips = findViewById(R.id.btnViewTips);
+        btnCalculate.setEnabled(false);
 
         load();
 
@@ -115,6 +126,7 @@ public class MainActivity extends AppCompatActivity {
 
         //history Button
         btnHistory.setOnClickListener(v->{
+            if (mAuth.getUid() == null) return;
             Intent i = new Intent(MainActivity.this,AdminUserReportActivity.class);
             i.putExtra("TARGET_UID",mAuth.getUid());
             startActivity(i);
@@ -124,34 +136,18 @@ public class MainActivity extends AppCompatActivity {
         //View Tips Button
         btnViewTips.setOnClickListener(v->{
             AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
-            builder.setTitle("Personalized Diet Tips");
-            String message = "";
-            switch (lastStatus)
-            {
-                case "Underweight":
-                    message = "1. Eat more frequently and choose nutrient-rich foods.\n2. Add healthy snacks between meals.\n3. Incorporate strength training to build muscle mass.";
-                    break;
-                case "Healthy Weight":
-                    message = "1. Maintain a balanced diet and regular exercise routine.\n2. Ensure you get 7-8 hours of quality sleep.\n3. Stay hydrated throughout the day.";
-                    break;
-                case "Overweight":
-                    message = "1. Focus on portion control and mindful eating.\n2. Increase physical activity, aiming for 30-60 minutes most days.\n3. Limit processed foods and sugary drinks.";
-                    break;
-                case "Obese":
-                    message = "1. It is highly recommended to consult a doctor or a registered dietitian.\n2. Focus on a balanced, calorie-controlled diet.\n3. Incorporate regular, moderate-intensity exercise into your routine.";
-                    break;
-                default:
-                    message = "Please calculate your BMI first to get personalized tips.";
-                    break;
-            }
+            builder.setTitle("General Diet Tips");
+            String message = tipsForStatus(lastStatus);
             builder.setMessage(message);
-            tips = message;
             builder.setPositiveButton("OK",null);
             builder.show();
         });
 
         btnLogout.setOnClickListener(v->{
             mAuth.signOut();
+            Intent login = new Intent(this, LoginActivity.class);
+            login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(login);
             finish();
         });
     }
@@ -163,16 +159,29 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
                     User user = snapshot.getValue(User.class);
+                    profileLoaded = true;
+                    btnCalculate.setEnabled(true);
                     if(user!=null)
                     {
-                        tvWelcome.setText("Welcome, " + user.getName());
-                        userGender = user.getGender();
+                        String name = user.getName();
+                        tvWelcome.setText("Welcome" + (name == null || name.trim().isEmpty()
+                                ? "" : ", " + name.trim()));
+                        userGender = user.getGender() == null ? "" : user.getGender();
+                    }
+                    else
+                    {
+                        tvWelcome.setText("Welcome");
                     }
                 }
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
-                    tvWelcome.setText("Error: " + error.getMessage());
+                    profileLoaded = true;
+                    btnCalculate.setEnabled(true);
+                    tvWelcome.setText("Welcome");
+                    Toast.makeText(MainActivity.this,
+                            "Could not load your profile. Check your connection.",
+                            Toast.LENGTH_SHORT).show();
                 }
             });
         }
@@ -180,9 +189,15 @@ public class MainActivity extends AppCompatActivity {
 
     private void calculate()
     {
-        if(userGender == null || userGender.isEmpty())
+        if(!profileLoaded)
         {
-            Toast.makeText(MainActivity.this,"Please login first",Toast.LENGTH_SHORT).show();
+            Toast.makeText(MainActivity.this,"Loading your profile, please wait",Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if(userGender == null
+                || !(userGender.equalsIgnoreCase("Male") || userGender.equalsIgnoreCase("Female")))
+        {
+            Toast.makeText(MainActivity.this,"Your profile is incomplete, so BMR cannot be calculated",Toast.LENGTH_LONG).show();
             return;
         }
         try{
@@ -195,7 +210,7 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
                 return;
             }
-            double age = Double.parseDouble(etAge.getText().toString().trim());
+            double age = Integer.parseInt(etAge.getText().toString().trim());
             double weight = Double.parseDouble(etWeight.getText().toString().trim());
             double wKg = (rgWeightUnit.getCheckedRadioButtonId() == R.id.rbKg) ? weight : HealthCalculator.poundsToKilograms(weight);
             double hM,hCm=0.0;
@@ -297,26 +312,29 @@ public class MainActivity extends AppCompatActivity {
             double bmi = HealthCalculator.bmi(wKg, hM);
             double bmr = HealthCalculator.bmr(userGender, wKg, hCm, age);
             String status = HealthCalculator.category(bmi);
+            int resultColor;
             switch (status) {
                 case "Underweight":
-                    tvStatus.setTextColor(Color.YELLOW);
+                    resultColor = R.color.colorUnderweight;
                     break;
                 case "Healthy Weight":
-                    tvStatus.setTextColor(Color.GREEN);
+                    resultColor = R.color.colorNormal;
                     break;
                 case "Overweight":
-                    tvStatus.setTextColor(Color.parseColor("#FFA500"));
+                    resultColor = R.color.colorOverweight;
                     break;
                 default:
-                    tvStatus.setTextColor(Color.RED);
+                    resultColor = R.color.colorObese;
                     break;
             }
+            resultCard.setCardBackgroundColor(getColor(resultColor));
             tvBmi.setText("BMI: " + String.format(Locale.US, "%.2f", bmi));
-            tvBmr.setText("BMR: " + String.format(Locale.US, "%.2f", bmr));
+            tvBmr.setText("BMR: " + String.format(Locale.US, "%.0f kcal/day", bmr));
             tvStatus.setText("Status: " + status);
             lastStatus = status;
             lastBmr = bmr;
-            appendWeightGoal(wKg,hM);
+            tips = tipsForStatus(status);
+            showWeightGoal(wKg,hM);
             btnDietChart.setVisibility(LinearLayout.VISIBLE);
             btnViewTips.setVisibility(LinearLayout.VISIBLE);
             save(bmi,bmr,status);
@@ -326,29 +344,46 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Calculates the ideal weight range and appends target goals to the UI.
-     */
-    private void appendWeightGoal(double currentKg, double hM)
+    /** General tips for a BMI category; saved with the history record. */
+    private String tipsForStatus(String status)
+    {
+        switch (status == null ? "" : status)
+        {
+            case "Underweight":
+                return "1. Eat more frequently and choose nutrient-rich foods.\n2. Add healthy snacks between meals.\n3. Incorporate strength training to build muscle mass.";
+            case "Healthy Weight":
+                return "1. Maintain a balanced diet and regular exercise routine.\n2. Ensure you get 7-8 hours of quality sleep.\n3. Stay hydrated throughout the day.";
+            case "Overweight":
+                return "1. Focus on portion control and mindful eating.\n2. Increase physical activity, aiming for 30-60 minutes most days.\n3. Limit processed foods and sugary drinks.";
+            case "Obese":
+                return "1. It is highly recommended to consult a doctor or a registered dietitian.\n2. Focus on a balanced, calorie-controlled diet.\n3. Incorporate regular, moderate-intensity exercise into your routine.";
+            default:
+                return "Please calculate your BMI first to get general tips.";
+        }
+    }
+
+    /** Shows the ideal weight range and target goal in its own view. */
+    private void showWeightGoal(double currentKg, double hM)
     {
         double minWeight = HealthCalculator.idealWeightMinKg(hM);
         double maxWeight = HealthCalculator.idealWeightMaxKg(hM);
 
         StringBuilder goalMsg = new StringBuilder();
-        goalMsg.append("\n\nIdeal Weight: ").append(String.format(Locale.US, "%.1f", minWeight))
-                .append(" - ").append(String.format(Locale.US, "%.1f", maxWeight)).append(" Kg");
+        goalMsg.append("Ideal weight: ").append(String.format(Locale.US, "%.1f", minWeight))
+                .append(" - ").append(String.format(Locale.US, "%.1f", maxWeight)).append(" kg");
 
         if (currentKg > maxWeight) {
             double diff = currentKg - maxWeight;
-            goalMsg.append("\nGoal: Lose ").append(String.format(Locale.US, "%.1f", diff)).append(" Kg");
+            goalMsg.append("\nGoal: lose ").append(String.format(Locale.US, "%.1f", diff)).append(" kg to reach the range");
         } else if (currentKg < minWeight) {
             double diff = minWeight - currentKg;
-            goalMsg.append("\nGoal: Gain ").append(String.format(Locale.US, "%.1f", diff)).append(" Kg");
+            goalMsg.append("\nGoal: gain ").append(String.format(Locale.US, "%.1f", diff)).append(" kg to reach the range");
         } else {
-            goalMsg.append("\nGoal: You are at a perfect weight!");
+            goalMsg.append("\nGoal: you are within the ideal weight range.");
         }
 
-        tvStatus.append(goalMsg.toString());
+        tvIdealWeight.setText(goalMsg.toString());
+        tvIdealWeight.setVisibility(View.VISIBLE);
     }
     private void save(double bmi,double bmr,String status)
     {

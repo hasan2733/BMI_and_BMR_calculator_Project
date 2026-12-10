@@ -15,8 +15,10 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.text.SimpleDateFormat;
+import java.util.Comparator;
 import java.util.Date;
+import java.util.Locale;
 import bd.edu.seu.models.BmiRecord;
 
 public class AdminUserReportActivity extends AppCompatActivity {
@@ -53,6 +55,7 @@ public class AdminUserReportActivity extends AppCompatActivity {
 
         adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, reports);
         listView.setAdapter(adapter);
+        listView.setEmptyView(findViewById(R.id.tvEmptyReport));
 
         loadHistory();
 
@@ -86,43 +89,62 @@ public class AdminUserReportActivity extends AppCompatActivity {
     }
 
     private void loadHistory() {
-        if (targetUid != null) {
-            FirebaseDatabase.getInstance().getReference("history").child(targetUid)
-                    .addListenerForSingleValueEvent(new ValueEventListener() {
-                        @Override
-                        public void onDataChange(@NonNull DataSnapshot snapshot) {
-                            reports.clear();
-                            recordKeys.clear();
-
-                            if(!snapshot.exists()) {
-                                reports.add("No calculations recorded yet.");
-                            } else {
-                                for(DataSnapshot child : snapshot.getChildren()) {
-                                    BmiRecord rec = child.getValue(BmiRecord.class);
-                                    if(rec != null) {
-                                        Date date = new Date(rec.getTimestamp());
-                                        String row = "📅 " + date.toString().substring(0, 16) +
-                                                "\n📊 BMI: " + String.format("%.2f", rec.getBmi()) +
-                                                " (" + rec.getSuggestion() + ")" +
-                                                "\n💡 Tip: " + rec.getTips();
-
-                                        reports.add(row);
-                                        recordKeys.add(child.getKey());
-                                    }
-                                }
-                                Collections.reverse(reports);
-                                Collections.reverse(recordKeys);
-
-                                Toast.makeText(AdminUserReportActivity.this, "Tip: Long press an item to delete it", Toast.LENGTH_LONG).show();
-                            }
-                            adapter.notifyDataSetChanged();
-                        }
-                        @Override
-                        public void onCancelled(@NonNull DatabaseError error) {
-                            Toast.makeText(AdminUserReportActivity.this, "Error: " + error.getMessage(), Toast.LENGTH_SHORT).show();
-                        }
-                    });
+        if (targetUid == null) {
+            reports.add("No user selected.");
+            adapter.notifyDataSetChanged();
+            return;
         }
+        FirebaseDatabase.getInstance().getReference("history").child(targetUid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        reports.clear();
+                        recordKeys.clear();
+                        java.util.List<BmiRecord> records = new ArrayList<>();
+                        java.util.List<String> keys = new ArrayList<>();
+                        for (DataSnapshot child : snapshot.getChildren()) {
+                            BmiRecord rec = child.getValue(BmiRecord.class);
+                            if (rec != null && child.getKey() != null) {
+                                records.add(rec);
+                                keys.add(child.getKey());
+                            }
+                        }
+                        java.util.List<Integer> order = new ArrayList<>();
+                        for (int i = 0; i < records.size(); i++) order.add(i);
+                        order.sort(Comparator.comparingLong(
+                                i -> -records.get(i).getTimestamp()));
+                        SimpleDateFormat format =
+                                new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.US);
+                        for (int i : order) {
+                            BmiRecord rec = records.get(i);
+                            String status = rec.getSuggestion() == null
+                                    ? "Unknown" : rec.getSuggestion();
+                            String tips = rec.getTips() == null || rec.getTips().trim().isEmpty()
+                                    ? "No tip saved." : rec.getTips();
+                            reports.add(format.format(new Date(rec.getTimestamp()))
+                                    + "
+BMI: " + String.format(Locale.US, "%.2f", rec.getBmi())
+                                    + " (" + status + ")"
+                                    + "
+BMR: " + String.format(Locale.US, "%.0f kcal/day", rec.getBmr())
+                                    + "
+Tip: " + tips);
+                            recordKeys.add(keys.get(i));
+                        }
+                        if (!reports.isEmpty()) {
+                            Toast.makeText(AdminUserReportActivity.this,
+                                    "Tip: long press an item to delete it",
+                                    Toast.LENGTH_LONG).show();
+                        }
+                        adapter.notifyDataSetChanged();
+                    }
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Toast.makeText(AdminUserReportActivity.this,
+                                "Could not load history. Check your connection.",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 
     private void showDeleteDialog(int position) {
@@ -131,21 +153,23 @@ public class AdminUserReportActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle("Delete Record")
                 .setMessage("Are you sure you want to delete this history item?")
-                .setPositiveButton("Delete", (dialog, which) -> deleteRecord(position))
+                .setPositiveButton("Delete", (dialog, which) -> deleteRecord(recordKeys.get(position)))
                 .setNegativeButton("Cancel", null)
                 .show();
     }
 
-    private void deleteRecord(int position) {
-        String keyToDelete = recordKeys.get(position);
+    private void deleteRecord(String keyToDelete) {
 
         FirebaseDatabase.getInstance().getReference("history")
                 .child(targetUid)
                 .child(keyToDelete)
                 .removeValue()
                 .addOnSuccessListener(aVoid -> {
-                    reports.remove(position);
-                    recordKeys.remove(position);
+                    int index = recordKeys.indexOf(keyToDelete);
+                    if (index >= 0) {
+                        reports.remove(index);
+                        recordKeys.remove(index);
+                    }
                     adapter.notifyDataSetChanged();
                     Toast.makeText(this, "Deleted successfully", Toast.LENGTH_SHORT).show();
                 })

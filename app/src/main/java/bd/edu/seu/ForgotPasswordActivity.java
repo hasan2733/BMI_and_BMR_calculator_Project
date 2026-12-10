@@ -1,10 +1,13 @@
 package bd.edu.seu;
 
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
+
 import com.google.firebase.auth.FirebaseAuth;
 
 public class ForgotPasswordActivity extends AppCompatActivity {
@@ -20,25 +23,25 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
         btnSend.setOnClickListener(v -> {
             String email = etEmail.getText().toString().trim();
-            if (email.isEmpty()) {
-                etEmail.setError("Email is required");
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                etEmail.setError("Enter a valid email address");
                 etEmail.requestFocus();
                 return;
             }
-            sendResetEmail(email);
+            btnSend.setEnabled(false);
+            FirebaseAuth.getInstance().sendPasswordResetEmail(email)
+                    .addOnSuccessListener(aVoid -> {
+                        Toast.makeText(ForgotPasswordActivity.this,
+                                "Reset link sent to your email.", Toast.LENGTH_LONG).show();
+                        finish();
+                    })
+                    .addOnFailureListener(e -> {
+                        btnSend.setEnabled(true);
+                        Toast.makeText(ForgotPasswordActivity.this,
+                                "Could not send reset link. Check the email and try again.",
+                                Toast.LENGTH_LONG).show();
+                    });
         });
-
         btnBack.setOnClickListener(v -> finish());
-    }
-
-    private void sendResetEmail(String email) {
-        FirebaseAuth.getInstance().sendPasswordResetEmail(email)
-                .addOnSuccessListener(aVoid -> {
-                    Toast.makeText(ForgotPasswordActivity.this, "Reset link sent to your email.", Toast.LENGTH_LONG).show();
-                    finish(); // Go back to login after success
-                })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(ForgotPasswordActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                });
     }
 }
