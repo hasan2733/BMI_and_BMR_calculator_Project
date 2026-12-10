@@ -35,8 +35,8 @@ This project follows proper **software engineering practices** and **MVC archite
 ## 🚀 Core Features
 
 ### 🔹 Health Calculations
-- BMI calculation with category (Underweight, Normal, Overweight, Obese)
-- BMR calculation using **Mifflin-St Jeor Formula**
+- BMI calculation with category (Underweight, Healthy Weight, Overweight, Obese)
+- BMR calculation using the **Harris-Benedict equations** (the equations implemented in `HealthCalculator.java`)
 - Ideal weight range based on height
 
 ### 🔹 Smart Validation System
@@ -68,8 +68,8 @@ This project follows proper **software engineering practices** and **MVC archite
 
 ## 🛡️ Admin Module
 
-- Secure admin access
-- Admin key: `TEACHER123`
+- Admin access
+- Admin credentials are not published here; do not share them publicly
 - View all registered users
 - Monitor health trends and records
 
@@ -101,6 +101,7 @@ The project follows **MVC (Model-View-Controller)** pattern:
   - `PieChartView.java`
 - **Controller**
   - `MainActivity.java`
+  - `HealthCalculator.java` (pure BMI/BMR logic, unit-tested)
   - Logic handlers
 
 ---
@@ -108,6 +109,20 @@ The project follows **MVC (Model-View-Controller)** pattern:
 ## 🚀 Getting Started
 
 ### 🔧 Clone the Repository
+
+```bash
+git clone https://github.com/hasan2733/BMI_and_BMR_calculator_Project.git
+cd BMI_and_BMR_calculator_Project
+```
+
+Open the project in Android Studio, let Gradle sync, then run the `app`
+configuration on an emulator or device. To run the host-side unit tests
+and build a debug APK from a terminal:
+
+```bash
+./gradlew testDebugUnitTest assembleDebug
+```
+
 ## 🔥 Firebase Setup, Usage & Screenshots
 
 ### 🔧 Firebase Setup
@@ -153,10 +168,25 @@ The project follows **MVC (Model-View-Controller)** pattern:
 
 ---
 
+## 🧮 Formulas Used
+
+- **BMI** = weight (kg) / height (m)². Categories in the app:
+  Underweight (< 18.5), Healthy Weight (18.5–< 24.9),
+  Overweight (24.9–< 30), Obese (≥ 30).
+- **BMR (Harris-Benedict)**, weight in kg, height in cm, age in years:
+  - Male: `66.47 + 13.75 × weight + 5.003 × height − 6.755 × age`
+  - Female: `655.1 + 9.563 × weight + 1.85 × height − 4.676 × age`
+- **Ideal weight range** = 18.5 × height (m)² to 24.9 × height (m)², in kg.
+- Imperial inputs are converted first (lb → kg, ft/in → m).
+
+> ⚠️ BMI and BMR are general estimates, not medical advice. They do not
+> account for muscle mass, pregnancy, or individual health conditions.
+> Consult a qualified health professional for personal guidance.
+
+---
+
 ## 👨‍💻 Author
 
 **Abid Hasan**  
 🎓 CSE Student, Southeast University  
 💡 Interests: Android Development, Java & Full-Stack Engineering
-```bash
-git clone https://github.com/your-username/BMI_and_BMR_calculator_Project.git

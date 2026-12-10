@@ -1,5 +1,7 @@
 package bd.edu.seu;
 
+import java.util.Locale;
+
 
 import android.content.Intent;
 import android.graphics.Color;
@@ -25,6 +27,7 @@ import com.google.firebase.database.ValueEventListener;
 
 import bd.edu.seu.models.BmiRecord;
 import bd.edu.seu.models.User;
+
 
 public class MainActivity extends AppCompatActivity {
     FirebaseAuth mAuth;
@@ -96,15 +99,6 @@ public class MainActivity extends AppCompatActivity {
             {
                 etWeight.setHint("Weight (lb)");
             }
-        });
-
-        btnHistory.setOnClickListener(v->{
-            startActivity(new Intent(MainActivity.this,AdminUserReportActivity.class));
-        });
-
-        btnHistory.setOnClickListener(v->{
-            mAuth.signOut();
-            finish();
         });
 
         btnCalculate.setOnClickListener(v->{
@@ -186,15 +180,24 @@ public class MainActivity extends AppCompatActivity {
 
     private void calculate()
     {
-        if(userGender.isEmpty())
+        if(userGender == null || userGender.isEmpty())
         {
             Toast.makeText(MainActivity.this,"Please login first",Toast.LENGTH_SHORT).show();
             return;
         }
         try{
+            boolean imperialHeight = R.id.rbCm != rgHeightUnit.getCheckedRadioButtonId();
+            if (etAge.getText().toString().trim().isEmpty()
+                    || etWeight.getText().toString().trim().isEmpty()
+                    || (!imperialHeight && etCm.getText().toString().trim().isEmpty())
+                    || (imperialHeight && (etFt.getText().toString().trim().isEmpty()
+                            || etIn.getText().toString().trim().isEmpty()))) {
+                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+                return;
+            }
             double age = Double.parseDouble(etAge.getText().toString().trim());
             double weight = Double.parseDouble(etWeight.getText().toString().trim());
-            double wKg = (rgWeightUnit.getCheckedRadioButtonId() == R.id.rbKg) ? weight : weight * 0.453592;
+            double wKg = (rgWeightUnit.getCheckedRadioButtonId() == R.id.rbKg) ? weight : HealthCalculator.poundsToKilograms(weight);
             double hM,hCm=0.0;
             if(R.id.rbCm == rgHeightUnit.getCheckedRadioButtonId())
             {
@@ -205,7 +208,11 @@ public class MainActivity extends AppCompatActivity {
             {
                 double ft = Double.parseDouble(etFt.getText().toString().trim());
                 double in = Double.parseDouble(etIn.getText().toString().trim());
-                hM = (ft*0.3048) + (in*0.0254);
+                if (ft < 0 || in < 0 || in >= 12) {
+                    Toast.makeText(this, "Inches must be between 0 and 11", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                hM = HealthCalculator.feetInchesToMeters(ft, in);
                 hCm = hM*100;
             }
 
@@ -213,9 +220,9 @@ public class MainActivity extends AppCompatActivity {
             if(age < 5 || age > 120)
             {
                 if(age < 5)
-                    Toast.makeText(this, "Age must be greater than 5", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Age must be at least 5", Toast.LENGTH_SHORT).show();
                 else
-                    Toast.makeText(this, "Age must be less than 120", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Age must be at most 120", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -287,27 +294,25 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
 
-            double bmi = wKg/(hM*hM);
-            double bmr = userGender.equalsIgnoreCase("Male")
-                    ? 66.47 + (13.75 * wKg) + (5.003 * hCm) - (6.755 * age)
-                    : 655.1 + (9.563 * wKg) + (1.85 * hCm) - (4.676 * age);
-
-            String status;
-            if (bmi < 18.5) {
-                status = "Underweight";
-                tvStatus.setTextColor(Color.YELLOW);
-            } else if (bmi >= 18.5 && bmi < 24.9) {
-                status = "Healthy Weight";
-                tvStatus.setTextColor(Color.GREEN);
-            } else if (bmi >= 24.9 && bmi < 30) {
-                status = "Overweight";
-                tvStatus.setTextColor(Color.parseColor("#FFA500"));
-            } else {
-                status = "Obese";
-                tvStatus.setTextColor(Color.RED);
+            double bmi = HealthCalculator.bmi(wKg, hM);
+            double bmr = HealthCalculator.bmr(userGender, wKg, hCm, age);
+            String status = HealthCalculator.category(bmi);
+            switch (status) {
+                case "Underweight":
+                    tvStatus.setTextColor(Color.YELLOW);
+                    break;
+                case "Healthy Weight":
+                    tvStatus.setTextColor(Color.GREEN);
+                    break;
+                case "Overweight":
+                    tvStatus.setTextColor(Color.parseColor("#FFA500"));
+                    break;
+                default:
+                    tvStatus.setTextColor(Color.RED);
+                    break;
             }
-            tvBmi.setText("BMI: " + String.format("%.2f",bmi));
-            tvBmr.setText("BMR: " + String.format("%.2f",bmr));
+            tvBmi.setText("BMI: " + String.format(Locale.US, "%.2f", bmi));
+            tvBmr.setText("BMR: " + String.format(Locale.US, "%.2f", bmr));
             tvStatus.setText("Status: " + status);
             lastStatus = status;
             lastBmr = bmr;
@@ -326,20 +331,19 @@ public class MainActivity extends AppCompatActivity {
      */
     private void appendWeightGoal(double currentKg, double hM)
     {
-        // Ideal BMI range: 18.5 to 24.9
-        double minWeight = 18.5 * (hM * hM);
-        double maxWeight = 24.9 * (hM * hM);
+        double minWeight = HealthCalculator.idealWeightMinKg(hM);
+        double maxWeight = HealthCalculator.idealWeightMaxKg(hM);
 
         StringBuilder goalMsg = new StringBuilder();
-        goalMsg.append("\n\nIdeal Weight: ").append(String.format("%.1f", minWeight))
-                .append(" - ").append(String.format("%.1f", maxWeight)).append(" Kg");
+        goalMsg.append("\n\nIdeal Weight: ").append(String.format(Locale.US, "%.1f", minWeight))
+                .append(" - ").append(String.format(Locale.US, "%.1f", maxWeight)).append(" Kg");
 
         if (currentKg > maxWeight) {
             double diff = currentKg - maxWeight;
-            goalMsg.append("\nGoal: Lose ").append(String.format("%.1f", diff)).append(" Kg");
+            goalMsg.append("\nGoal: Lose ").append(String.format(Locale.US, "%.1f", diff)).append(" Kg");
         } else if (currentKg < minWeight) {
             double diff = minWeight - currentKg;
-            goalMsg.append("\nGoal: Gain ").append(String.format("%.1f", diff)).append(" Kg");
+            goalMsg.append("\nGoal: Gain ").append(String.format(Locale.US, "%.1f", diff)).append(" Kg");
         } else {
             goalMsg.append("\nGoal: You are at a perfect weight!");
         }
@@ -348,6 +352,9 @@ public class MainActivity extends AppCompatActivity {
     }
     private void save(double bmi,double bmr,String status)
     {
+        if (mAuth.getCurrentUser() == null) {
+            return;
+        }
         String key = mDatabase.getReference("history").child(mAuth.getCurrentUser().getUid()).push().getKey();
         if(key!=null)
         {
