@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="760" viewBox="0 0 360 760">
-<rect width="360" height="760" rx="36" fill="#E3F2FD"/>
+<rect width="360" height="760" rx="36" fill="#E6F4EA"/>
 <rect x="140" y="14" width="80" height="8" rx="4" fill="#000" opacity="0.18"/>
 
 <text x="180" y="150" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#0D47A1">BMI &amp; BMR</text>
 <text x="180" y="186" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#0D47A1">Calculator</text>
 <text x="180" y="220" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#555">Login to continue</text>
 <rect x="36" y="260" width="288" height="56" rx="10" fill="#fff"/><text x="52" y="295" font-family="sans-serif" font-size="16" fill="#777">Email</text><rect x="36" y="330" width="288" height="56" rx="10" fill="#fff"/><text x="52" y="365" font-family="sans-serif" font-size="16" fill="#777">Password</text>
-<text x="324" y="420" text-anchor="end" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1565C0">Forgot Password?</text>
-<rect x="36" y="440" width="288" height="56" rx="12" fill="#1565C0"/><text x="180" y="476" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#fff">Login</text><rect x="36" y="512" width="288" height="56" rx="12" fill="#42A5F5"/><text x="180" y="548" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#fff">Create Account</text>
+<text x="324" y="420" text-anchor="end" font-family="sans-serif" font-size="15" font-weight="bold" fill="#0B6E4F">Forgot Password?</text>
+<rect x="36" y="440" width="288" height="56" rx="12" fill="#0B6E4F"/><text x="180" y="476" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#fff">Login</text><rect x="36" y="512" width="288" height="56" rx="12" fill="#14A37A"/><text x="180" y="548" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#fff">Create Account</text>
 
 <text x="180" y="738" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555">UI preview rendered from layouts — not a device screenshot</text>
 </svg>

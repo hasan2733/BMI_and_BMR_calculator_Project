@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@color/screen_background">
+    android:background="@drawable/bg_screen_gradient">
 
     <LinearLayout 
     android:layout_width="match_parent"
@@ -26,7 +26,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Full Name" android:inputType="textPersonName|textCapWords" android:autofillHints="name" android:imeOptions="actionNext"
-        android:background="@color/surface"
+        android:background="@drawable/bg_input_rounded"
         android:padding="15dp"
         android:layout_marginBottom="10dp" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:minHeight="52dp"/>
 
@@ -36,7 +36,7 @@
         android:layout_height="wrap_content"
         android:hint="Email" android:autofillHints="emailAddress" android:imeOptions="actionNext"
         android:inputType="textEmailAddress"
-        android:background="@color/surface"
+        android:background="@drawable/bg_input_rounded"
         android:padding="15dp"
         android:layout_marginBottom="10dp" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:minHeight="52dp"/>
 
@@ -46,7 +46,7 @@
         android:layout_height="wrap_content"
         android:hint="Password (at least 6 characters)" android:autofillHints="newPassword" android:imeOptions="actionNext"
         android:inputType="textPassword"
-        android:background="@color/surface"
+        android:background="@drawable/bg_input_rounded"
         android:padding="15dp"
         android:layout_marginBottom="10dp" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:minHeight="52dp"/>
 

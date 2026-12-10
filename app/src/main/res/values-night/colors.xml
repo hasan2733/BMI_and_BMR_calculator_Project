@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="screen_background">#0D1B2A</color>
-    <color name="app_background">#121212</color>
-    <color name="surface">#1E1E1E</color>
+    <color name="screen_background">#07130E</color>
+    <color name="app_background">#0B1511</color>
+    <color name="surface">#15211B</color>
     <color name="text_primary">#F5F5F5</color>
     <color name="text_secondary">#BDBDBD</color>
-    <color name="primary_dark">#90CAF9</color>
-    <color name="divider">#333333</color>
+    <color name="primary">#0E8560</color>
+    <color name="primary_dark">#7FE3BC</color>
+    <color name="divider">#26362E</color>
     <color name="admin_field">#4A1F24</color>
     <color name="gender_text">#4DB6AC</color>
 </resources>

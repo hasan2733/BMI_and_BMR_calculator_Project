@@ -1,9 +1,33 @@
-# 📱 BMI & BMR Calculator  
-### Android Application | Java | Firebase
+<div align="center">
 
+# BMI & BMR Calculator
 
-An Android health tracking application developed using **Java in Android Studio**.  
-This app helps users calculate **Body Mass Index (BMI)** and **Basal Metabolic Rate (BMR)**, track health history, and follow personalized diet plans with **real-time Firebase cloud synchronization**.
+### A premium-feel Android health tracker — Java · Material 3 · Firebase
+
+Calculate **Body Mass Index (BMI)** and **Basal Metabolic Rate (BMR)**, see your
+ideal-weight goal, visualise your diet plan, and track your history with
+real-time Firebase sync — in light and dark themes.
+
+![Android](https://img.shields.io/badge/Android-API%2024%2B-0B6E4F)
+![Java](https://img.shields.io/badge/Java-Android%20Studio-074C36)
+![Material 3](https://img.shields.io/badge/UI-Material%203-14A37A)
+![Firebase](https://img.shields.io/badge/Backend-Firebase-FFA000)
+![Unit tested](https://img.shields.io/badge/Logic-Unit%20tested-2E7D32)
+
+</div>
+
+## Download / Build the APK
+
+Build a debug APK from source (Android Studio JDK 17):
+
+```bash
+./gradlew testDebugUnitTest assembleDebug
+# APK: app/build/outputs/apk/debug/app-debug.apk
+```
+
+Install it on Android 7.0 (API 24) or newer. A downloadable release APK will
+be linked here after the first verified CI build is published — no placeholder
+download links.
 
 ---
 

@@ -4,6 +4,9 @@
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSecondary">@color/primary_light</item>
+        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:navigationBarColor">@color/app_background</item>
         <item name="android:windowBackground">@color/app_background</item>
     </style>
     <style name="Theme.BMIAndBMRCalculatorProject" parent="Base.Theme.BMIAndBMRCalculatorProject" />
