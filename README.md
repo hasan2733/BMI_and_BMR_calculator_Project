@@ -16,7 +16,7 @@ real-time Firebase sync — in light and dark themes.
 
 </div>
 
-## Download / Build the APK
+<img src="docs/images/ai-generated-bmi-bmr-illustration.svg" alt="AI-generated illustration of BMI and BMR Calculator" width="100%"><p><em>AI-generated illustration — not a real screenshot.</em></p><h2>Download</h2><p><a href="https://github.com/hasan2733/BMI_and_BMR_calculator_Project/releases/download/v1.0.0/BMI-BMR-Calculator.apk"><strong>Download BMI-BMR-Calculator.apk (v1.0.0)</strong></a></p><p>Verified release asset from the successful Build APK workflow. Install on Android 7.0 (API 24) or newer.</p><h3>Build the APK from source</h3>
 
 Build a debug APK from source (Android Studio JDK 17):
 
@@ -25,9 +25,9 @@ Build a debug APK from source (Android Studio JDK 17):
 # APK: app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Install it on Android 7.0 (API 24) or newer. A downloadable release APK will
-be linked here after the first verified CI build is published — no placeholder
-download links.
+The verified v1.0.0 release APK above is ready to install on Android 7.0 (API 24) or newer.
+Use the verified download link above.
+Verified download: https://github.com/hasan2733/BMI_and_BMR_calculator_Project/releases/download/v1.0.0/BMI-BMR-Calculator.apk
 
 ---
 
