@@ -39,14 +39,14 @@ public class AdminUserReportActivity extends AppCompatActivity {
         targetUid = getIntent().getStringExtra("target_uid");
         String name = getIntent().getStringExtra("target_name");
 
-        TextView title = findViewById(R.id.tvAdminReportTitle);
+        TextView title = findViewById(R.id.tvReportTitle);
         if (name == null || name.trim().isEmpty()) {
             title.setText("User Report");
         } else {
             title.setText(name + "\n(Long Press to Delete)");
         }
 
-        ListView listView = findViewById(R.id.lvAdminReports);
+        ListView listView = findViewById(R.id.lvReportList);
         adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_list_item_1,
@@ -61,7 +61,7 @@ public class AdminUserReportActivity extends AppCompatActivity {
             return true;
         });
 
-        findViewById(R.id.btnAdminReportBack).setOnClickListener(v -> finish());
+        findViewById(R.id.btnGoBack).setOnClickListener(v -> finish());
 
         loadHistory();
     }
